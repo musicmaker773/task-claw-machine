@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Claw</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="machine-zone" aria-label="Animated claw machine">
+        <div class="machine-header">
+          <div>
+            <p class="eyebrow">Task Claw</p>
+            <h1>Pick the next thing.</h1>
+          </div>
+          <button class="primary-action" id="playButton" type="button">
+            <span aria-hidden="true">&#9654;</span>
+            Play
+          </button>
+        </div>
+
+        <div class="machine-frame">
+          <canvas id="machineCanvas" width="980" height="720"></canvas>
+          <div class="result-panel" id="resultPanel" aria-live="polite">
+            <span class="result-kicker">Selected</span>
+            <strong id="selectedTask">Waiting for the claw</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="task-panel" aria-label="Task editor">
+        <div class="panel-heading">
+          <p class="eyebrow">Queue</p>
+          <h2>Tasks</h2>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <label for="taskInput">Task</label>
+          <div class="task-input-row">
+            <input
+              id="taskInput"
+              name="task"
+              type="text"
+              autocomplete="off"
+              maxlength="72"
+              placeholder="Write a report"
+              required
+            />
+            <button class="icon-button add-button" type="submit" aria-label="Add task" title="Add task">+</button>
+          </div>
+        </form>
+
+        <div class="task-list-header">
+          <span id="taskCount">0 tasks</span>
+          <button class="text-button" id="resetButton" type="button">Reset sample</button>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="task-list-header completed-header">
+          <span id="completedCount">0 completed</span>
+        </div>
+
+        <ul class="task-list completed-list" id="completedList"></ul>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
